@@ -275,3 +275,16 @@ dialog.sheet::backdrop{background:rgba(3,8,14,.55)}
   .finder:has(input[data-filter]):has(+.tbl){position:sticky;top:58px;z-index:5;padding:10px 12px;box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
   main table :is(td,th)>a:only-child{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-10px 0}
 }
+
+/* Google ads must never lie on top of our content (audit 3 Dec 2026).
+   1. An ad Google could not fill keeps an invisible frame in place: hide it (this rule is the one in Google's AdSense help, "Hide unfilled ad units").
+   2. The page uses color-scheme:dark in dark mode; an ad frame whose own page is light then gets a solid WHITE backdrop from the browser
+      (the white boxes over the IFSC cards). Giving the frame the light scheme lets it stay see-through until the ad itself draws.
+   3. Auto ads put into a card grid take a whole row instead of one cell, and never make the page wider than the screen. */
+ins.adsbygoogle[data-ad-status=unfilled],.google-auto-placed:has(ins[data-ad-status=unfilled]){display:none!important}
+ins.adsbygoogle,ins.adsbygoogle iframe,.google-auto-placed,.google-auto-placed iframe,iframe[id^=aswift_],iframe[id^=google_ads_iframe]{color-scheme:light;background:transparent}
+ins.adsbygoogle,.google-auto-placed{max-width:100%!important;overflow:hidden}
+:is(.grid,.cards,.tiles,ul,ol)>:is(.google-auto-placed,ins.adsbygoogle){grid-column:1/-1;list-style:none}
+html,body{overflow-x:clip}
+/* tap targets (audit 3 Dec 2026): list links and small buttons at least ~36-40 px tall on touch screens */
+@media (pointer:coarse){li[data-q]>a,.prose li>a:only-child{display:inline-block;padding:7px 0}.btn.sm{min-height:36px}}
